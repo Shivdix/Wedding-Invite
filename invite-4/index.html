@@ -501,7 +501,7 @@
   .cd{border-color:var(--gold);border-radius:44px 44px 8px 8px}
   /* About the couple */
   .about-card{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--gold);border-radius:190px 190px 10px 10px;box-shadow:var(--shadow),0 0 0 5px var(--surface),0 0 0 6px rgba(184,134,11,.5);padding:52px 34px 30px;text-align:center}
-  .about-card .a-names{font-family:"Great Vibes",cursive;font-size:clamp(2.4rem,7vw,3.4rem);color:var(--maroon);line-height:1.15;margin:0}
+  .about-card .a-names{font-family:"Great Vibes",cursive;font-size:clamp(2.4rem,7vw,3.4rem);color:var(--maroon);line-height:1.15;margin:0 auto;max-width:none;text-align:center}
   .about-card .a-florals{color:var(--marigold);letter-spacing:.5em;font-size:1rem;margin:10px 0 4px}
   .about-card p{color:var(--ink-soft);max-width:600px;margin:10px auto 0}
   .about-card p b{color:var(--maroon);font-weight:600}
@@ -525,6 +525,25 @@
   .air-card ul{margin:0;padding:14px 22px 18px 40px;color:var(--ink-soft);font-size:.96rem}
   .air-card li{padding:3px 0}
   .air-card li b{color:var(--maroon);font-weight:600}
+  /* Explore Long Beach — collapsed by default; tap the bar to expand */
+  #explore{scroll-margin-top:96px}
+  .explore-heading{margin:0}
+  .explore-toggle{width:100%;max-width:none;margin:0;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;background:var(--surface);border:1px solid var(--gold);border-radius:52px 52px 14px 14px;box-shadow:var(--shadow);padding:20px 28px;cursor:pointer;font:inherit;color:var(--ink);transition:background .3s ease,border-color .3s ease}
+  .explore-toggle:hover{background:var(--surface2)}
+  .explore-toggle:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
+  .explore-toggle-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .explore-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;color:var(--maroon);font-weight:600}
+  .explore-hint{color:var(--ink-soft);font-size:.96rem;line-height:1.4}
+  .explore-chevron{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--chip);color:var(--maroon);display:flex;align-items:center;justify-content:center;transition:transform .45s ease,background .3s ease,color .3s ease}
+  .explore-chevron svg{width:22px;height:22px;display:block}
+  .explore-toggle[aria-expanded="true"] .explore-chevron{transform:rotate(180deg);background:var(--maroon);color:#fdf6ea}
+  .explore-panel{overflow:hidden;transition:height .55s cubic-bezier(.25,.7,.25,1)}
+  .explore-panel[hidden]{display:none}
+  .explore-panel-inner{padding-top:22px}
+  .explore-intro{text-align:center;color:var(--ink-soft);max-width:640px;margin:0 auto 22px}
+  @media (max-width:620px){.explore-toggle{padding:17px 20px;gap:12px;border-radius:40px 40px 12px 12px}.explore-title{font-size:1.75rem}.explore-hint{font-size:.92rem}}
+  @media (prefers-reduced-motion: reduce){.explore-panel,.explore-chevron,.explore-toggle{transition:none}}
+  @media print{.explore-panel{display:block!important;height:auto!important}.explore-chevron{display:none}}
   /* Opening — the gates: gold foil rings, garlands & gold dust on maroon (maroon & dark red kept as they are) */
   .envelope-screen{background-image:radial-gradient(rgba(243,207,154,.20) 1px,transparent 1.5px),radial-gradient(120% 90% at 50% 0%,#571221 0%,#3d0d18 62%),radial-gradient(90% 70% at 50% 55%,transparent 55%,rgba(20,2,6,.55) 100%);background-size:22px 22px,100% 100%,100% 100%}
   .garland{position:absolute;top:22px;left:0;right:0;z-index:5;display:flex;gap:.55em;justify-content:center;font-size:1.05rem;line-height:1;margin-bottom:0;animation:garlandSway 5.5s ease-in-out infinite;transform-origin:top center}
@@ -644,11 +663,57 @@
   .ht-expect-grid div p{margin:4px 0 0;font-size:.85rem;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--ink-soft);text-transform:none}
   .celebrate .event{padding:0;border-bottom:none}
   @media (max-width:900px){.celebrate{grid-template-columns:1fr}}
-  /* "Tradition" panel — one framed section hosting both traditions cards, title at the top */
-  .trad-panel{margin-top:26px;background:var(--surface);border:1px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);padding:24px 22px 22px}
-  @media (max-width:640px){.trad-panel{padding:20px 14px 16px}}
-  .trad-head{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;color:#b8860b;margin:0 0 18px}
-  .trad-head::before,.trad-head::after{content:"❖";color:var(--marigold);font-size:.42em;vertical-align:.55em;margin:0 .45em}
+  /* "Tradition" panel — collapsed by default behind a tappable bar matching Explore
+     Long Beach (the toggle reuses the explore-toggle styles); expanding reveals the
+     framed panel hosting both traditions cards */
+  .trad-panel{margin-top:26px;scroll-margin-top:96px}
+  .trad-heading{margin:0}
+  .trad-title{color:#b8860b}
+  .trad-collapse-panel{overflow:hidden;transition:height .55s cubic-bezier(.25,.7,.25,1)}
+  .trad-collapse-panel[hidden]{display:none}
+  .trad-panel-inner{margin-top:18px;background:var(--surface);border:1px solid var(--gold);border-radius:14px;box-shadow:var(--shadow);padding:24px 22px 22px}
+  @media (max-width:640px){.trad-panel-inner{padding:20px 14px 16px}}
+  @media (prefers-reduced-motion: reduce){.trad-collapse-panel{transition:none}}
+  @media print{.trad-collapse-panel{display:block!important;height:auto!important}}
+  /* "The Venue & Stay at the Marriott" — the two sections merged into one panel,
+     collapsed by default behind a tappable bar matching Explore/Tradition (the
+     toggle reuses the explore-toggle styles). Inside, each part keeps its own
+     heading and look — the arched venue photo card, then, past an ornament
+     divider, the room-block stat cards and booking row. */
+  #venue-stay{scroll-margin-top:96px}
+  .venue-stay-heading{margin:0}
+  .venue-stay-title{font-size:clamp(1.65rem,4vw,2.6rem)}
+  .venue-stay-panel{overflow:hidden;transition:height .55s cubic-bezier(.25,.7,.25,1)}
+  .venue-stay-panel[hidden]{display:none}
+  .venue-stay-panel-inner{padding-top:22px}
+  .vs-sub .sec-head h3{font-size:clamp(1.9rem,4.5vw,2.6rem);color:var(--maroon);font-weight:600}
+  .vs-sub .sec-head h3::before,.vs-sub .sec-head h3::after{content:"❖";color:var(--marigold);font-size:.42em;vertical-align:.55em;margin:0 .45em}
+  .vs-divider{display:flex;align-items:center;gap:14px;max-width:420px;margin:40px auto;color:var(--gold)}
+  .vs-divider::before,.vs-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+  @media (prefers-reduced-motion: reduce){.venue-stay-panel{transition:none}}
+  @media print{.venue-stay-panel{display:block!important;height:auto!important}}
+  /* "The Invitation" and "RSVP" — collapsed by default behind tappable bars
+     matching Explore/Tradition/Venue & Stay (the toggles reuse the
+     explore-toggle styles); expanding reveals the viewer / the form */
+  #invitation,#rsvp{scroll-margin-top:96px}
+  .invitation-heading,.rsvp-heading{margin:0}
+  .invitation-panel,.rsvp-panel{overflow:hidden;transition:height .55s cubic-bezier(.25,.7,.25,1)}
+  .invitation-panel[hidden],.rsvp-panel[hidden]{display:none}
+  .invitation-panel-inner,.rsvp-panel-inner{padding-top:22px}
+  .invitation-intro,.rsvp-intro{text-align:center;color:var(--ink-soft);max-width:640px;margin:0 auto 22px}
+  @media (prefers-reduced-motion: reduce){.invitation-panel,.rsvp-panel{transition:none}}
+  @media print{.invitation-panel,.rsvp-panel{display:block!important;height:auto!important}}
+  /* Scroll to top — floating pill at the bottom centre, clear of the
+     bottom-corner music buttons; appears once the guest has scrolled down */
+  .scroll-top{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);z-index:40;display:none;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid var(--gold);background:var(--maroon);color:#fdf6ea;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(77,15,29,.35);transform:translate(-50%,0)}
+  .scroll-top svg{width:18px;height:18px;display:block;flex:none}
+  .scroll-top.show{display:inline-flex;animation:scrollTopIn .35s ease}
+  @keyframes scrollTopIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+  .scroll-top:hover{background:var(--maroon-deep)}
+  .scroll-top:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media (max-width:420px){.scroll-top{padding:9px 15px;font-size:.88rem;gap:6px}}
+  @media (prefers-reduced-motion: reduce){.scroll-top.show{animation:none}}
+  @media print{.scroll-top{display:none}}
   /* ——— Hindu Traditions flip card — warm cream & gold front with the Hindi proverb, cream back with the eight rituals in Hindi ——— */
   .hindu-trad-event{perspective:1600px}
   .hindu-trad-event.flipped .flip-inner{transform:rotateY(180deg)}
@@ -715,11 +780,12 @@
   .rcp-back .flip-hint{background:transparent;color:var(--maroon)}
   .rcp-back .flip-hint:hover{background:var(--surface2)}
   @media print{.rcp-back{display:none}}
-  /* ——— Name-order pills: Novia (Susan first, as written) / Dhula (Shivam first everywhere) ——— */
-  .name-pills{position:absolute;z-index:60;top:calc(max(env(safe-area-inset-top,0px),0px) + 14px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(61,13,24,.78);border:1px solid rgba(217,180,95,.85);box-shadow:0 8px 22px rgba(30,4,10,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .name-pill{appearance:none;border:1px solid transparent;background:transparent;color:#f3d98b;font:inherit;font-size:.95rem;font-weight:600;letter-spacing:.08em;padding:9px 24px;min-height:44px;border-radius:999px;cursor:pointer}
-  .name-pill.active{background:linear-gradient(180deg,#f3d98b,#d9b45f);color:#4a0f1c;border-color:#fff3d6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-  .name-pill:focus-visible{outline:2px solid #fff3d6;outline-offset:2px}
+  /* ——— Name-order buttons: Novia (Susan first, as written) top-left / Dhula (Shivam first everywhere) top-right — round gold discs mirroring the bottom music buttons ——— */
+  .name-pills{position:fixed;z-index:60;top:calc(max(env(safe-area-inset-top,0px),0px) + 18px);left:calc(max(env(safe-area-inset-left,0px),0px) + 18px);right:calc(max(env(safe-area-inset-right,0px),0px) + 18px);display:flex;justify-content:space-between;pointer-events:none}
+  .name-pill{appearance:none;pointer-events:auto;width:64px;height:64px;min-height:64px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:2px solid #fdf6ea;background:rgba(61,13,24,.82);color:#f3d98b;font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.02em;line-height:1;text-align:center;cursor:pointer;box-shadow:0 10px 24px rgba(77,15,29,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s ease,color .25s ease}
+  .name-pill.active{background:linear-gradient(180deg,#f3d98b,#d9b45f);color:#4a0f1c}
+  .name-pill:focus-visible{outline:2px solid #fff3d6;outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){.name-pill{transition:none}}
   @media print{.name-pills{display:none}}
   @media print{
     .hero{min-height:auto}
@@ -733,7 +799,7 @@
 </style>
 </head>
 <body>
-<noscript><style>.envelope-screen{display:none}.hero-flash{display:none}.reveal{opacity:1!important;transform:none!important}.scroll-cue{display:none}</style></noscript>
+<noscript><style>.envelope-screen{display:none}.hero-flash{display:none}.reveal{opacity:1!important;transform:none!important}.scroll-cue{display:none}.trad-collapse-panel,.invitation-panel,.rsvp-panel{display:block!important}.scroll-top{display:none}</style></noscript>
 
 <!-- OPENING GATES — two maroon folk-art doors closed at the centre seam by one wax seal; no front card -->
 <div class="envelope-screen" id="envelope" role="dialog" aria-modal="true" aria-label="Wedding invitation — tap the wax seal to open">
@@ -788,8 +854,10 @@
       <button class="btn" type="button" id="cal-weekend">Add the weekend to my calendar</button>
       <a class="btn ghost" href="#about">About us</a>
       <a class="btn ghost" href="#schedule">See the schedule</a>
+      <a class="btn ghost" href="#tradition">Tradition</a>
+      <a class="btn ghost" href="#invitation">Invitation</a>
       <a class="btn ghost" href="#rsvp">RSVP</a>
-      <a class="btn ghost" href="#stay">Stay &amp; rooms</a>
+      <a class="btn ghost" href="#venue-stay">Venue &amp; Stay</a>
       <a class="btn ghost" href="#explore">Explore Long Beach</a>
     </div>
     <div class="rule" aria-hidden="true">✦</div>
@@ -1160,8 +1228,18 @@
       </div>
     </div>
 
-    <div class="trad-panel">
-    <h3 class="trad-head">Tradition</h3>
+    <div class="trad-panel" id="tradition">
+    <h3 class="trad-heading">
+      <button class="explore-toggle trad-toggle" id="tradition-toggle" type="button" aria-expanded="false" aria-controls="tradition-panel">
+        <span class="explore-toggle-text">
+          <span class="explore-title trad-title">Tradition</span>
+          <span class="explore-hint">Mexican &amp; Hindu traditions</span>
+        </span>
+        <span class="explore-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </h3>
+    <div class="trad-collapse-panel" id="tradition-panel" hidden>
+      <div class="trad-panel-inner">
     <div class="celebrate">
       <div class="event reception-event" id="reception-card">
           <div class="flip-inner">
@@ -1275,49 +1353,71 @@
           </div>
         </div>
     </div>
+      </div>
     </div>
-    <p class="quote">“From sacred vows to a dance floor full of joy, we can't wait to celebrate with you.”</p>
-    <p style="text-align:center;margin-top:12px"><a class="btn" href="#rsvp">RSVP for the weekend</a></p>
+    </div>
   </section>
 
-  <!-- THE INVITATION — the couple's own Canva designs -->
+  <!-- THE INVITATION — the couple's own Canva designs, collapsed by default; tap the bar to expand -->
   <section id="invitation">
-    <div class="sec-head">
-      <h2>The Invitation</h2>
-      <p>Our own invitation designs — the greeting and the weekend suite. Tap any page below to see it large.</p>
-    </div>
+    <h2 class="invitation-heading">
+      <button class="explore-toggle invitation-toggle" id="invitation-toggle" type="button" aria-expanded="false" aria-controls="invitation-panel">
+        <span class="explore-toggle-text">
+          <span class="explore-title">The Invitation</span>
+          <span class="explore-hint">Our invitation designs &middot; Tap to view the pages</span>
+        </span>
+        <span class="explore-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </h2>
+    <div class="invitation-panel" id="invitation-panel" hidden>
+      <div class="invitation-panel-inner">
+        <p class="invitation-intro">Our own invitation designs — the greeting and the weekend suite. Tap any page below to see it large.</p>
     <figure class="invite-viewer">
-      <img id="invite-main" src="assets/asset-22.png" alt="Susan and Shivam's cinematic invitation greeting: the couple dancing in a garden with marigold garlands and temple bells, reading 'Susan &amp; Shivam — With the blessings of God and Lord Ganesha and the love of our families — April 23–24, 2027, Long Beach &amp; Norwalk, California'" />
+      <img id="invite-main" src="assets/asset-47.jpg" alt="Susan and Shivam's cinematic invitation greeting: the couple dancing in a garden with marigold garlands and temple bells, reading 'Susan &amp; Shivam — With the blessings of God and Lord Ganesha and the love of our families — April 23–24, 2027, Long Beach &amp; Norwalk, California'" />
       <figcaption><span id="invite-caption">Our greeting — “With the blessings of God and Lord Ganesha and the love of our families”</span><span class="inv-count" id="invite-count">Page 1 of 5</span></figcaption>
     </figure>
     <div class="invite-thumbs" role="group" aria-label="Invitation pages — choose one to view it large">
-      <button class="invite-thumb active" type="button" aria-pressed="true" data-src="assets/asset-22.png" data-alt="Susan and Shivam's cinematic invitation greeting: the couple dancing in a garden with marigold garlands and temple bells, reading 'Susan &amp; Shivam — With the blessings of God and Lord Ganesha and the love of our families — April 23–24, 2027, Long Beach &amp; Norwalk, California'" data-caption="Our greeting — “With the blessings of God and Lord Ganesha and the love of our families”" data-src-dhula="assets/asset-43.png" data-alt-dhula="Shivam and Susan's cinematic invitation greeting: the couple dancing in a garden with marigold garlands and temple bells, reading 'Shivam &amp; Susan — With the blessings of God and Lord Ganesha and the love of our families — April 23–24, 2027, Long Beach &amp; Norwalk, California'">
-        <img src="assets/asset-22.png" alt="" loading="lazy" />
+      <button class="invite-thumb active" type="button" aria-pressed="true" data-src="assets/asset-47.jpg" data-alt="Susan and Shivam's cinematic invitation greeting: the couple dancing in a garden with marigold garlands and temple bells, reading 'Susan &amp; Shivam — With the blessings of God and Lord Ganesha and the love of our families — April 23–24, 2027, Long Beach &amp; Norwalk, California'" data-caption="Our greeting — “With the blessings of God and Lord Ganesha and the love of our families”" data-src-dhula="assets/asset-48.jpg" data-alt-dhula="Shivam and Susan's cinematic invitation greeting: the couple dancing in a garden with marigold garlands and temple bells, reading 'Shivam &amp; Susan — With the blessings of God and Lord Ganesha and the love of our families — April 23–24, 2027, Long Beach &amp; Norwalk, California'">
+        <img src="assets/asset-47.jpg" alt="" loading="lazy" />
         <span>Our greeting</span>
       </button>
-      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-23.png" data-alt="Invitation page for Friday, April 23, 2027 — Celebrate the Colors &amp; Music: Haldi at 10:00 AM and Sangeet at 6:00 PM in the Pike Ballroom, Marriott Long Beach Downtown" data-caption="Friday — Haldi &amp; Sangeet">
-        <img src="assets/asset-23.png" alt="" loading="lazy" />
+      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-49.jpg" data-alt="Invitation page for Friday, April 23, 2027 — Celebrate the Colors &amp; Music: Haldi at 10:00 AM and Sangeet at 6:00 PM in the Pike Ballroom, Marriott Long Beach Downtown" data-caption="Friday — Haldi &amp; Sangeet">
+        <img src="assets/asset-49.jpg" alt="" loading="lazy" />
         <span>Friday — Haldi &amp; Sangeet</span>
       </button>
-      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-24.png" data-alt="Invitation page for Saturday, April 24, 2027 — Two Ceremonies, One Love: Catholic Wedding Ceremony at 11:00 AM in Norwalk and Hindu Wedding Ceremony at 4:00 PM in the Bixby Ballroom" data-caption="Saturday — Two Ceremonies, One Love">
-        <img src="assets/asset-24.png" alt="" loading="lazy" />
+      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-50.jpg" data-alt="Invitation page for Saturday, April 24, 2027 — Two Ceremonies, One Love: Catholic Wedding Ceremony at 11:00 AM in Norwalk and Hindu Wedding Ceremony at 4:00 PM in the Bixby Ballroom" data-caption="Saturday — Two Ceremonies, One Love">
+        <img src="assets/asset-50.jpg" alt="" loading="lazy" />
         <span>Saturday — Two Ceremonies, One Love</span>
       </button>
-      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-25.png" data-alt="Invitation page — Celebrate Together: the Wedding Reception, 6:00 PM – Midnight in the Bixby Ballroom, Marriott Long Beach Downtown" data-caption="Celebrate Together — Wedding Reception">
-        <img src="assets/asset-25.png" alt="" loading="lazy" />
+      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-51.jpg" data-alt="Invitation page — Celebrate Together: the Wedding Reception, 6:00 PM – Midnight in the Bixby Ballroom, Marriott Long Beach Downtown" data-caption="Celebrate Together — Wedding Reception">
+        <img src="assets/asset-51.jpg" alt="" loading="lazy" />
         <span>Celebrate Together — Wedding Reception</span>
       </button>
-      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-44.png" data-alt="Invitation closing page: 'With the blessings of our families, we look forward to a weekend of love, laughter, traditions, and new memories. Susan &amp; Shivam, April 23–24, 2027'" data-caption="With love — Susan &amp; Shivam" data-src-dhula="assets/asset-45.png" data-alt-dhula="Invitation closing page: 'With the blessings of our families, we look forward to a weekend of love, laughter, traditions, and new memories. Shivam &amp; Susan, April 23–24, 2027'" data-caption-dhula="With love — Shivam &amp; Susan">
-        <img src="assets/asset-44.png" alt="" loading="lazy" />
+      <button class="invite-thumb" type="button" aria-pressed="false" data-src="assets/asset-52.jpg" data-alt="Invitation closing page: 'With the blessings of our families, we look forward to a weekend of love, laughter, traditions, and new memories. Susan &amp; Shivam, April 23–24, 2027'" data-caption="With love — Susan &amp; Shivam" data-src-dhula="assets/asset-53.jpg" data-alt-dhula="Invitation closing page: 'With the blessings of our families, we look forward to a weekend of love, laughter, traditions, and new memories. Shivam &amp; Susan, April 23–24, 2027'" data-caption-dhula="With love — Shivam &amp; Susan">
+        <img src="assets/asset-52.jpg" alt="" loading="lazy" />
         <span>With love — Susan &amp; Shivam</span>
       </button>
     </div>
+      </div>
+    </div>
   </section>
 
-  <!-- VENUE -->
-  <section id="venue">
+  <!-- VENUE & STAY — merged, collapsed by default; tap the bar to expand -->
+  <section id="venue-stay">
+    <h2 class="venue-stay-heading">
+      <button class="explore-toggle venue-stay-toggle" id="venue-stay-toggle" type="button" aria-expanded="false" aria-controls="venue-stay-panel">
+        <span class="explore-toggle-text">
+          <span class="explore-title venue-stay-title">The Venue &amp; Stay at the Marriott</span>
+          <span class="explore-hint">Marriott Long Beach Downtown &middot; Rooms &amp; booking</span>
+        </span>
+        <span class="explore-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </h2>
+    <div class="venue-stay-panel" id="venue-stay-panel" hidden>
+      <div class="venue-stay-panel-inner">
+    <div class="vs-sub" id="venue">
     <div class="sec-head">
-      <h2>The Venue</h2>
+      <h3>The Venue</h3>
     </div>
     <div class="venue">
       <img src="assets/asset-27.jpg" alt="Marriott Long Beach Downtown at sunset, its beige tower and red Marriott sign above Ocean Boulevard, palm trees and downtown Long Beach around it" loading="lazy" />
@@ -1333,14 +1433,46 @@
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Marriott+Long+Beach+Downtown+111+East+Ocean+Blvd+Long+Beach+CA+90802" target="_blank" rel="noopener">Get directions</a>
       </div>
     </div>
+    </div>
+
+    <div class="vs-divider" aria-hidden="true">✦</div>
+
+    <div class="vs-sub" id="stay">
+    <div class="sec-head">
+      <h3>Stay at the Marriott</h3>
+      <p>A guest room block is held for our wedding at the venue hotel — stay where the celebration is.</p>
+    </div>
+    <div class="stay-grid">
+      <div class="stat"><div class="big">Group block</div><p>rooms held for our wedding guests at the venue hotel — book through our wedding page</p></div>
+      <div class="stat"><div class="big">Apr 23 &amp; 24</div><p>block nights, with checkout on Sunday, April 25</p></div>
+      <div class="stat"><div class="big">Apr 1, 2027</div><p>book by this cutoff date to get the group rate</p></div>
+    </div>
+    <div class="book-row">
+      <a class="btn" href="https://book.passkey.com/go/ShivamSusanWedding" target="_blank" rel="noopener" style="font-size:1.05rem;padding:13px 30px">Book Your Room</a>
+      <p style="color:var(--ink-soft);font-size:.92rem;margin:10px auto 0;max-width:560px">Our official room-block booking page — rooms for April 23–24, 2027, checkout April 25. Book by April 1, 2027 to stay with the group.</p>
+    </div>
+    <div class="note">
+      <b>Coming early or staying later?</b> Ask Jacqueline Alvarez, the hotel's Sr. Catering Sales Executive, about adding extra nights before or after the wedding at the group rate if available.
+    </div>
+    </div>
+      </div>
+    </div>
   </section>
 
   <!-- EXPLORE LONG BEACH — for guests arriving early or staying longer -->
   <section id="explore">
-    <div class="sec-head">
-      <h2>Explore Long Beach</h2>
-      <p>Coming early or staying a little longer? The Marriott sits right on the downtown waterfront — most of Long Beach's best-known sights are a short walk or ride away, and Los Angeles makes an easy day trip. Distances are from the hotel; times vary with traffic, so check your route on the day.</p>
-    </div>
+    <h2 class="explore-heading">
+      <button class="explore-toggle" id="explore-toggle" type="button" aria-expanded="false" aria-controls="explore-panel">
+        <span class="explore-toggle-text">
+          <span class="explore-title">Explore Long Beach</span>
+          <span class="explore-hint">Things to do nearby &middot; Airports &amp; getting around</span>
+        </span>
+        <span class="explore-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </h2>
+    <div class="explore-panel" id="explore-panel" hidden>
+      <div class="explore-panel-inner">
+        <p class="explore-intro">Coming early or staying a little longer? The Marriott sits right on the downtown waterfront — most of Long Beach's best-known sights are a short walk or ride away, and Los Angeles makes an easy day trip. Distances are from the hotel; times vary with traffic, so check your route on the day.</p>
     <div class="xgrid">
       <article class="xcard">
         <img src="assets/asset-28.jpg" alt="The Aquarium of the Pacific in Long Beach: its wave-shaped blue glass building above a tiered stone plaza under a clear sky" loading="lazy" />
@@ -1423,34 +1555,24 @@
       </article>
     </div>
     <p class="note" style="text-align:center">Flying in for the weekend? <b>LGB is the close, easy airport</b> — if your route offers it, it lands you about 6 miles from the hotel instead of about 22.</p>
-  </section>
-
-  <!-- STAY -->
-  <section id="stay">
-    <div class="sec-head">
-      <h2>Stay at the Marriott</h2>
-      <p>A guest room block is held for our wedding at the venue hotel — stay where the celebration is.</p>
-    </div>
-    <div class="stay-grid">
-      <div class="stat"><div class="big">Group block</div><p>rooms held for our wedding guests at the venue hotel — book through our wedding page</p></div>
-      <div class="stat"><div class="big">Apr 23 &amp; 24</div><p>block nights, with checkout on Sunday, April 25</p></div>
-      <div class="stat"><div class="big">Apr 1, 2027</div><p>book by this cutoff date to get the group rate</p></div>
-    </div>
-    <div class="book-row">
-      <a class="btn" href="https://book.passkey.com/go/ShivamSusanWedding" target="_blank" rel="noopener" style="font-size:1.05rem;padding:13px 30px">Book Your Room</a>
-      <p style="color:var(--ink-soft);font-size:.92rem;margin:10px auto 0;max-width:560px">Our official room-block booking page — rooms for April 23–24, 2027, checkout April 25. Book by April 1, 2027 to stay with the group.</p>
-    </div>
-    <div class="note">
-      <b>Coming early or staying later?</b> Ask Jacqueline Alvarez, the hotel's Sr. Catering Sales Executive, about adding extra nights before or after the wedding at the group rate if available.
+      </div>
     </div>
   </section>
 
-  <!-- RSVP — the invite’s own form; guests answer here and see the thank-you on this page -->
+  <!-- RSVP — the invite’s own form, collapsed by default; tap the bar to expand. Guests answer here and see the thank-you on this page -->
   <section id="rsvp">
-    <div class="sec-head">
-      <h2>RSVP</h2>
-      <p>Tell us who's coming, how many are in your party, and which celebrations you'll join.</p>
-    </div>
+    <h2 class="rsvp-heading">
+      <button class="explore-toggle rsvp-toggle" id="rsvp-toggle" type="button" aria-expanded="false" aria-controls="rsvp-panel">
+        <span class="explore-toggle-text">
+          <span class="explore-title">RSVP</span>
+          <span class="explore-hint">Kindly respond for the weekend</span>
+        </span>
+        <span class="explore-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </h2>
+    <div class="rsvp-panel" id="rsvp-panel" hidden>
+      <div class="rsvp-panel-inner">
+        <p class="rsvp-intro">Tell us who's coming, how many are in your party, and which celebrations you'll join.</p>
     <form class="rsvp-card" id="rsvp-form" novalidate>
       <div class="rsvp-grid">
         <div class="field">
@@ -1520,6 +1642,8 @@
         <p lang="es" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--rose);margin:6px 0 0;text-align:center">Gracias por sus bendiciones. Los hemos agregado a la invitación.</p>
       </div>
     </form>
+      </div>
+    </div>
   </section>
 
   <!-- CLOSING — the couple's own words -->
@@ -1550,6 +1674,8 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
+
+<button class="scroll-top" id="scroll-top" type="button" aria-label="Scroll to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg><span>Scroll to top</span></button>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -2222,13 +2348,205 @@
     pillDhula.addEventListener('click', function(e){ e.stopPropagation(); setMode('dhula'); });
     /* Warm the flipped artwork in idle time so the first Dhula tap swaps instantly. */
     function preloadDhula(){
-      ['assets/asset-43.png','assets/asset-45.png','assets/asset-46.png'].forEach(function(src){
+      ['assets/asset-48.jpg','assets/asset-53.jpg','assets/asset-46.png'].forEach(function(src){
         var im = new Image(); im.src = src;
       });
     }
     if ('requestIdleCallback' in window) requestIdleCallback(preloadDhula, { timeout: 4000 });
     else setTimeout(preloadDhula, 2500);
   })();
+
+  /* ——— Explore Long Beach: collapsed by default, tap the bar to expand/collapse ——— */
+  var exploreToggle = document.getElementById('explore-toggle');
+  var explorePanel = document.getElementById('explore-panel');
+  if (exploreToggle && explorePanel) {
+    var exploreAnimating = false;
+    var setExplore = function(open){
+      if (exploreAnimating) return;
+      if ((exploreToggle.getAttribute('aria-expanded') === 'true') === open) return;
+      exploreToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (reduceMotion) {
+        explorePanel.hidden = !open;
+        explorePanel.style.height = '';
+        return;
+      }
+      exploreAnimating = true;
+      if (open) {
+        explorePanel.hidden = false;
+        explorePanel.style.height = '0px';
+        void explorePanel.offsetHeight;
+        explorePanel.style.height = explorePanel.scrollHeight + 'px';
+      } else {
+        explorePanel.style.height = explorePanel.scrollHeight + 'px';
+        void explorePanel.offsetHeight;
+        explorePanel.style.height = '0px';
+      }
+      setTimeout(function(){
+        if (!open) explorePanel.hidden = true;
+        explorePanel.style.height = '';
+        exploreAnimating = false;
+      }, 580);
+    };
+    exploreToggle.addEventListener('click', function(){
+      setExplore(exploreToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    /* The hero's "Explore Long Beach" link opens the section too */
+    document.querySelectorAll('a[href="#explore"]').forEach(function(link){
+      link.addEventListener('click', function(){ setExplore(true); });
+    });
+  }
+
+  /* ——— Tradition: collapsed by default, tap the bar to expand/collapse (same as Explore).
+     The flip cards measure as zero-height while hidden, so their shared height is
+     re-synced the moment the panel opens, before the expand height is measured. ——— */
+  var traditionToggle = document.getElementById('tradition-toggle');
+  var traditionPanel = document.getElementById('tradition-panel');
+  if (traditionToggle && traditionPanel) {
+    var traditionAnimating = false;
+    var setTradition = function(open){
+      if (traditionAnimating) return;
+      if ((traditionToggle.getAttribute('aria-expanded') === 'true') === open) return;
+      traditionToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (reduceMotion) {
+        traditionPanel.hidden = !open;
+        traditionPanel.style.height = '';
+        if (open) syncTradHeights();
+        return;
+      }
+      traditionAnimating = true;
+      if (open) {
+        traditionPanel.hidden = false;
+        syncTradHeights();
+        traditionPanel.style.height = '0px';
+        void traditionPanel.offsetHeight;
+        traditionPanel.style.height = traditionPanel.scrollHeight + 'px';
+      } else {
+        traditionPanel.style.height = traditionPanel.scrollHeight + 'px';
+        void traditionPanel.offsetHeight;
+        traditionPanel.style.height = '0px';
+      }
+      setTimeout(function(){
+        if (!open) traditionPanel.hidden = true;
+        traditionPanel.style.height = '';
+        if (open) syncTradHeights();
+        traditionAnimating = false;
+      }, 580);
+    };
+    traditionToggle.addEventListener('click', function(){
+      setTradition(traditionToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    /* The top navigation's "Tradition" pill opens the section too */
+    document.querySelectorAll('a[href="#tradition"]').forEach(function(link){
+      link.addEventListener('click', function(){ setTradition(true); });
+    });
+  }
+
+  /* ——— The Venue & Stay at the Marriott: collapsed by default, tap the bar to expand/collapse (same as Explore) ——— */
+  var venueStayToggle = document.getElementById('venue-stay-toggle');
+  var venueStayPanel = document.getElementById('venue-stay-panel');
+  if (venueStayToggle && venueStayPanel) {
+    var venueStayAnimating = false;
+    var setVenueStay = function(open){
+      if (venueStayAnimating) return;
+      if ((venueStayToggle.getAttribute('aria-expanded') === 'true') === open) return;
+      venueStayToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (reduceMotion) {
+        venueStayPanel.hidden = !open;
+        venueStayPanel.style.height = '';
+        return;
+      }
+      venueStayAnimating = true;
+      if (open) {
+        venueStayPanel.hidden = false;
+        venueStayPanel.style.height = '0px';
+        void venueStayPanel.offsetHeight;
+        venueStayPanel.style.height = venueStayPanel.scrollHeight + 'px';
+      } else {
+        venueStayPanel.style.height = venueStayPanel.scrollHeight + 'px';
+        void venueStayPanel.offsetHeight;
+        venueStayPanel.style.height = '0px';
+      }
+      setTimeout(function(){
+        if (!open) venueStayPanel.hidden = true;
+        venueStayPanel.style.height = '';
+        venueStayAnimating = false;
+      }, 580);
+    };
+    venueStayToggle.addEventListener('click', function(){
+      setVenueStay(venueStayToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    /* The top navigation's "Venue & Stay" pill opens the section too */
+    document.querySelectorAll('a[href="#venue-stay"]').forEach(function(link){
+      link.addEventListener('click', function(){ setVenueStay(true); });
+    });
+  }
+
+  /* ——— The Invitation & RSVP: collapsed by default, tap the bar to expand/collapse
+     (same as Explore/Tradition/Venue & Stay). The top navigation's "Invitation" and
+     "RSVP" pills open their section too; the anchor then scrolls to it. ——— */
+  function makeCollapsible(toggleId, panelId, href){
+    var toggle = document.getElementById(toggleId);
+    var panel = document.getElementById(panelId);
+    if (!toggle || !panel) return;
+    var animating = false;
+    var setOpen = function(open){
+      if (animating) return;
+      if ((toggle.getAttribute('aria-expanded') === 'true') === open) return;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (reduceMotion) {
+        panel.hidden = !open;
+        panel.style.height = '';
+        return;
+      }
+      animating = true;
+      if (open) {
+        panel.hidden = false;
+        panel.style.height = '0px';
+        void panel.offsetHeight;
+        panel.style.height = panel.scrollHeight + 'px';
+      } else {
+        panel.style.height = panel.scrollHeight + 'px';
+        void panel.offsetHeight;
+        panel.style.height = '0px';
+      }
+      setTimeout(function(){
+        if (!open) panel.hidden = true;
+        panel.style.height = '';
+        animating = false;
+      }, 580);
+    };
+    toggle.addEventListener('click', function(){
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.querySelectorAll('a[href="' + href + '"]').forEach(function(link){
+      link.addEventListener('click', function(){ setOpen(true); });
+    });
+  }
+  makeCollapsible('invitation-toggle', 'invitation-panel', '#invitation');
+  makeCollapsible('rsvp-toggle', 'rsvp-panel', '#rsvp');
+
+  /* ——— Scroll to top: floating bottom-centre pill, shown once the guest has
+     scrolled down and hidden again near the top ——— */
+  var scrollTopBtn = document.getElementById('scroll-top');
+  if (scrollTopBtn) {
+    var scrollTopTicking = false;
+    var syncScrollTop = function(){
+      scrollTopTicking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      scrollTopBtn.classList.toggle('show', y > 500);
+    };
+    window.addEventListener('scroll', function(){
+      if (!scrollTopTicking) {
+        scrollTopTicking = true;
+        if (window.requestAnimationFrame) requestAnimationFrame(syncScrollTop);
+        else syncScrollTop();
+      }
+    }, { passive: true });
+    syncScrollTop();
+    scrollTopBtn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
 
   /* ——— Scroll reveals ——— */
   var revealEls = document.querySelectorAll('section, .day, .celebrate, .venue, .stat, .note, .invite-viewer, .invite-thumb, .xcard, .air-card, .about-card, footer');
