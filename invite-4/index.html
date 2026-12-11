@@ -375,6 +375,7 @@
   .cflip-back .cb-title .cb-script{display:block;font-family:"Great Vibes",cursive;font-size:clamp(2.3rem,8.5vw,2.8rem);letter-spacing:0;text-transform:none;line-height:1.12;color:#c2255c;margin-top:2px;font-weight:400}
   .cb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 16px;margin-top:18px;text-align:center}
   .cb-mean .cb-pic{display:block;width:104px;max-width:100%;height:92px;object-fit:cover;object-position:center;padding:0;margin:0 auto 8px;border:1px solid rgba(201,150,46,.65);border-radius:10px;box-shadow:0 4px 12px rgba(122,26,46,.16)}
+  .cb-mean .cb-pic.cb-pic-full{object-fit:contain;object-position:center;background:#f3e3cb}
   .cflip-back .cb-cross svg,.cb-prayer .cb-prayer-cross svg{display:block;margin:0 auto}
   .cb-mean h5{margin:0;font-size:.9rem;letter-spacing:.09em;color:#c2255c;font-weight:600;line-height:1.35}
   .cb-mean p,.day.sat .catholic-event .cb-mean p{margin:4px 0 0;font-size:.88rem;line-height:1.52;color:var(--ink-soft)}
@@ -1022,7 +1023,6 @@
                 <button class="btn small ghost" type="button" data-ics="catholic">Add</button>
               </div>
               <img class="ev-photo" src="assets/asset-11.png" alt="Inside a Catholic church: wooden pews lining a marble aisle toward the altar, crucifix and white floral arrangements" loading="lazy" />
-              <p class="cf-cross" aria-hidden="true">&#10013;</p>
               <h4 class="cf-title"><span class="cf-script">The Catholic</span> <span class="cf-gold">Wedding Ceremony</span></h4>
               <p class="cf-rule" aria-hidden="true">&#10022; &#10022; &#10022;</p>
               <p class="cf-sub">A sacred celebration of faith, love and commitment</p>
@@ -1044,7 +1044,7 @@
                   <p>Marriage is a sacred covenant before God, a lifelong commitment to love, honor and support each other through all of life&rsquo;s joys and challenges.</p>
                 </div>
                 <div class="cb-mean">
-                  <img class="cb-pic" src="assets/asset-36.jpg" alt="A gold crucifix" loading="lazy" />
+                  <img class="cb-pic cb-pic-full" src="assets/asset-54.jpg" alt="A gold crucifix, shown in full" loading="lazy" />
                   <h5>THE MASS</h5>
                   <p>We celebrate the Eucharist together, giving thanks to God and asking for His blessings as we begin our married life.</p>
                 </div>
@@ -1074,7 +1074,7 @@
                   <p>We will receive a special blessing from the priest for a happy, healthy and faith-filled marriage.</p>
                 </div>
                 <div class="cb-mean">
-                  <img class="cb-pic" src="assets/asset-42.jpg" alt="A gold chalice with a communion host" loading="lazy" />
+                  <img class="cb-pic cb-pic-full" src="assets/asset-55.jpg" alt="A gold chalice with a communion host, shown in full" loading="lazy" />
                   <h5>HOLY COMMUNION</h5>
                   <p>We join in receiving the Eucharist, a symbol of God&rsquo;s love and the spiritual foundation of our marriage.</p>
                 </div>
@@ -1611,7 +1611,7 @@
       <fieldset class="field" style="margin-top:16px">
         <legend>Which celebrations will you attend?</legend>
         <label class="check"><input type="checkbox" name="ev" value="Haldi — Fri Apr 23, 10am" checked /><span>Haldi<small>Friday, April 23 · 10:00 AM – 2:00 PM · Dawson Ballroom, Marriott Long Beach Downtown</small></span></label>
-        <label class="check"><input type="checkbox" name="ev" value="Sangeet — Fri Apr 23, 6:00 PM" checked /><span>Una Noche de Bollywood<small>Sangeet · Friday, April 23 · 6:00 PM — Midnight · Pike Ballroom, Marriott Long Beach Downtown</small></span></label>
+        <label class="check"><input type="checkbox" name="ev" value="Sangeet — Fri Apr 23, 6:00 PM" checked /><span>Una Noche de Sangeet<small>Sangeet · Friday, April 23 · 6:00 PM — Midnight · Pike Ballroom, Marriott Long Beach Downtown</small></span></label>
         <label class="check"><input type="checkbox" name="ev" value="Hindu Wedding Ceremony — Sat Apr 24, 4:00 PM; Wedding Reception — Sat Apr 24, until 11:59 PM" data-submits="Hindu Wedding Ceremony — Sat Apr 24, 4:00 PM|Wedding Reception — Sat Apr 24, until 11:59 PM" checked /><span>Wedding<small>Saturday, April 24 · 4:00 PM — 11:59 PM · Bixby Ballroom, Marriott Long Beach Downtown (Hindu ceremony &amp; reception)</small></span></label>
       </fieldset>
       <div class="rsvp-grid" style="margin-top:16px">
