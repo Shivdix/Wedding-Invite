@@ -1641,7 +1641,7 @@
       </div>
       <p class="rsvp-error" id="rsvp-error" role="alert"></p>
       <div class="rsvp-out" id="rsvp-out" aria-live="polite">
-        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--maroon-deep);margin:0;text-align:center">Thank you for your blessings. We have added you to the invite.</p>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--maroon-deep);margin:0;text-align:center"><span id="rsvp-out-text">Thank you for your blessings. We have added you to the invite.</span></p>
         <p lang="hi" style="font-size:1.05rem;color:var(--ink);margin:10px 0 0;text-align:center">आपके आशीर्वाद और प्यार के लिए दिल से धन्यवाद। हमने आपको निमंत्रण में जोड़ लिया है।</p>
         <p lang="es" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--rose);margin:6px 0 0;text-align:center">Gracias por sus bendiciones. Los hemos agregado a la invitación.</p>
       </div>
@@ -2067,9 +2067,11 @@
       }).then(function(){ return true; }).catch(function(){ return false; });
 
       Promise.all([emailDelivery, recordDelivery]).then(function(results){
-        if (results[0] || results[1]) {
+        if (results[0]) {
           submitBtn.textContent = 'RSVP sent';
           var out = document.getElementById('rsvp-out');
+          var outText = document.getElementById('rsvp-out-text');
+          if (outText) outText.textContent = (attending === 'Regretfully declines') ? 'Thank you for letting us know. You will be missed, and we are grateful for your blessings.' : 'Thank you for your blessings. We have added you to the invite.';
           out.classList.add('show');
           out.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
         } else {
