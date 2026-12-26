@@ -1642,8 +1642,8 @@
       <p class="rsvp-error" id="rsvp-error" role="alert"></p>
       <div class="rsvp-out" id="rsvp-out" aria-live="polite">
         <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--maroon-deep);margin:0;text-align:center"><span id="rsvp-out-text">Thank you for your blessings. We have added you to the invite.</span></p>
-        <p lang="hi" style="font-size:1.05rem;color:var(--ink);margin:10px 0 0;text-align:center">आपके आशीर्वाद और प्यार के लिए दिल से धन्यवाद। हमने आपको निमंत्रण में जोड़ लिया है।</p>
-        <p lang="es" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--rose);margin:6px 0 0;text-align:center">Gracias por sus bendiciones. Los hemos agregado a la invitación.</p>
+        <p id="rsvp-out-hi" lang="hi" style="font-size:1.05rem;color:var(--ink);margin:10px 0 0;text-align:center">आपके आशीर्वाद और प्यार के लिए दिल से धन्यवाद। हमने आपको निमंत्रण में जोड़ लिया है।</p>
+        <p id="rsvp-out-es" lang="es" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--rose);margin:6px 0 0;text-align:center">Gracias por sus bendiciones. Los hemos agregado a la invitación.</p>
       </div>
     </form>
       </div>
@@ -2072,6 +2072,11 @@
           var out = document.getElementById('rsvp-out');
           var outText = document.getElementById('rsvp-out-text');
           if (outText) outText.textContent = (attending === 'Regretfully declines') ? 'Thank you for letting us know. You will be missed, and we are grateful for your blessings.' : 'Thank you for your blessings. We have added you to the invite.';
+          var declined = (attending === 'Regretfully declines');
+          var outHi = document.getElementById('rsvp-out-hi');
+          if (outHi) outHi.textContent = declined ? 'हमें बताने के लिए धन्यवाद। आपकी कमी खलेगी, और आपके आशीर्वाद के लिए हम आभारी हैं।' : 'आपके आशीर्वाद और प्यार के लिए दिल से धन्यवाद। हमने आपको निमंत्रण में जोड़ लिया है।';
+          var outEs = document.getElementById('rsvp-out-es');
+          if (outEs) outEs.textContent = declined ? 'Gracias por avisarnos. Los extrañaremos y agradecemos sus bendiciones.' : 'Gracias por sus bendiciones. Los hemos agregado a la invitación.';
           out.classList.add('show');
           out.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
         } else {
