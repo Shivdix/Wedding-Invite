@@ -204,6 +204,9 @@
   .seg label:has(input:checked){background:var(--maroon);color:#fdf6ea;border-color:var(--maroon)}
   .rsvp-out{display:none;margin-top:18px;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
   .rsvp-out.show{display:block}
+  .rsvp-card .btn[disabled]{opacity:.65;cursor:wait}
+  .rsvp-error{display:none;margin:14px auto 0;max-width:560px;text-align:center;color:var(--maroon-deep);font-size:.98rem;line-height:1.5}
+  .rsvp-error.show{display:block}
   .rsvp-out pre{white-space:pre-wrap;font:inherit;font-size:.95rem;margin:0 0 12px}
   .book-row{text-align:center;margin-top:18px}
   .btn.booked-off{background:var(--surface2);color:var(--ink-soft);border-color:var(--line);cursor:pointer}
@@ -1634,8 +1637,9 @@
         <textarea id="r-note" placeholder="A song that gets you on the dance floor, accessibility needs, questions…"></textarea>
       </div>
       <div style="text-align:center;margin-top:20px">
-        <button class="btn" type="submit" style="font-size:1.02rem;padding:12px 30px">Submit RSVP</button>
+        <button class="btn" type="submit" id="rsvp-submit" style="font-size:1.02rem;padding:12px 30px">Submit RSVP</button>
       </div>
+      <p class="rsvp-error" id="rsvp-error" role="alert"></p>
       <div class="rsvp-out" id="rsvp-out" aria-live="polite">
         <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--maroon-deep);margin:0;text-align:center">Thank you for your blessings. We have added you to the invite.</p>
         <p lang="hi" style="font-size:1.05rem;color:var(--ink);margin:10px 0 0;text-align:center">आपके आशीर्वाद और प्यार के लिए दिल से धन्यवाद। हमने आपको निमंत्रण में जोड़ लिया है।</p>
@@ -1660,14 +1664,18 @@
   </footer>
 </div>
 
-<audio id="wedding-song" src="assets/asset-34.mp3" preload="auto"></audio>
-<span class="music-label" id="music-label">Music on</span>
-<button class="music-btn" type="button" id="music-btn" aria-pressed="false" aria-label="Play the wedding music" title="Wedding music">
+<!-- First song — Goldie Sohel, "Aaj Sajeya", played from YouTube and trimmed to
+     start at 0:33, right at the first sung "Aaj sajeya ae ve" line, skipping the intro -->
+<div id="aaj-player" aria-hidden="true" style="position:fixed;left:-10px;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none"></div>
+<span class="music-label" id="music-label">Aaj Sajeya — Goldie Sohel</span>
+<button class="music-btn" type="button" id="music-btn" aria-pressed="false" aria-label="Play Aaj Sajeya by Goldie Sohel" title="Aaj Sajeya — Goldie Sohel">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<!-- Second song — Carla Morrison, "Disfruto", played from YouTube -->
+<!-- Second song — Carla Morrison, "Disfruto", played from YouTube and trimmed to
+     start at 0:03, skipping the blank/silent opening (the first audio lands at
+     about 0:03.5) so the song begins right away -->
 <div id="disfruto-player" aria-hidden="true" style="position:fixed;left:-10px;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none"></div>
 <span class="music-label left" id="disfruto-label">Disfruto — Carla Morrison</span>
 <button class="music-btn left" type="button" id="disfruto-btn" aria-pressed="false" aria-label="Play Disfruto by Carla Morrison" title="Disfruto — Carla Morrison">
@@ -1777,121 +1785,125 @@
     }
   }
 
-  /* ——— Wedding music: "Sajan Sajan x Batman" remix by Abhishek Mehra (Prod By Fearless), played from the bundled audio file ——— */
-  var song = document.getElementById('wedding-song');
-  var musicBtn = document.getElementById('music-btn');
-  var musicLabel = document.getElementById('music-label');
-  var Music = (function(){
-    /* The button state follows the audio element's real events, not an
-       optimistic flag — if the browser delays or refuses a play() call the
-       request stays queued (wantMusic) and is retried when the file can
-       play, so a seal tap made while the song is still loading still ends
-       with the song playing. */
-    var playing = false, wantMusic = false;
-    function setBtn(){
-      musicBtn.classList.toggle('playing', playing);
-      musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      musicBtn.setAttribute('aria-label', playing ? 'Pause the music' : 'Play the music');
-      musicBtn.setAttribute('title', playing ? 'Pause — Sajan Sajan x Batman remix' : 'Play — Sajan Sajan x Batman remix');
-      musicLabel.textContent = playing ? 'Music on — Sajan Sajan x Batman remix' : 'Music off';
-      musicLabel.classList.add('show');
-      setTimeout(function(){ musicLabel.classList.remove('show'); }, 2200);
-    }
-    function tryPlay(){
-      if (!song) return;
-      var pr = song.play();
-      if (pr && pr.catch) pr.catch(function(){
-        if (wantMusic) showToast('One moment — the song is still loading. Tap the gold music button if it does not start.');
-      });
-    }
-    if (song) {
-      song.addEventListener('play', function(){ playing = true; setBtn(); });
-      song.addEventListener('pause', function(){ if (playing) { playing = false; setBtn(); } });
-      song.addEventListener('ended', function(){ playing = false; wantMusic = false; setBtn(); });
-      song.addEventListener('canplay', function(){ if (wantMusic && song.paused) tryPlay(); });
-      song.addEventListener('error', function(){
-        if (wantMusic) { wantMusic = false; showToast('The song could not be loaded.'); }
-      });
-    }
-    return {
-      start: function(){
-        if (typeof Disfruto !== 'undefined') Disfruto.stop();
-        if (!song) { showToast('Music is not available in this browser.'); return; }
-        wantMusic = true;
-        tryPlay();
-      },
-      stop: function(){
-        wantMusic = false;
-        if (!song) return;
-        if (!song.paused) song.pause();
-        if (playing) { playing = false; setBtn(); }
-      },
-      toggle: function(){ (playing || wantMusic) ? this.stop() : this.start(); },
-      isPlaying: function(){ return playing; }
-    };
-  })();
-  musicBtn.addEventListener('click', function(){ Music.toggle(); });
+  /* ——— Wedding music: two songs played from YouTube, one on each gold
+     button. Starting either one pauses the other. ———
+     Right button: Goldie Sohel, "Aaj Sajeya", trimmed to start at 0:33 —
+     right at the first sung "Aaj sajeya ae ve" line (the vocal itself
+     lands at about 0:34), skipping the spoken intro and the instrumental
+     before it. To adjust the trim, change AAJ_START_SECONDS below.
+     Left button: Carla Morrison, "Disfruto", trimmed to start at 0:03 —
+     the track opens with about 3.5 seconds of blank silence before the
+     first guitar note, so playback starts just before that note instead
+     of sitting through the dead air. To adjust the trim, change
+     DISFRUTO_START_SECONDS below. */
+  var AAJ_START_SECONDS = 33;
+  var DISFRUTO_START_SECONDS = 3;
 
-  /* ——— Second song: Carla Morrison, "Disfruto", played from YouTube ——— */
-  var disfrutoBtn = document.getElementById('disfruto-btn');
-  var disfrutoLabel = document.getElementById('disfruto-label');
-  var Disfruto = (function(){
-    var player = null, ready = false, playing = false, wantPlay = false, creating = false, waitTimer = null;
+  /* The YouTube IFrame API is loaded once and shared by both players. */
+  var ytReadyCallbacks = [], ytErrorCallbacks = [], ytApiLoading = false;
+  function loadYouTubeApi(onReady, onError){
+    if (window.YT && window.YT.Player) { onReady(); return; }
+    ytReadyCallbacks.push(onReady);
+    if (onError) ytErrorCallbacks.push(onError);
+    if (ytApiLoading) return;
+    ytApiLoading = true;
+    var prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){
+      if (prevReady) prevReady();
+      ytReadyCallbacks.splice(0).forEach(function(f){ f(); });
+      ytErrorCallbacks.length = 0;
+    };
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.onerror = function(){
+      ytApiLoading = false;
+      ytReadyCallbacks.length = 0;
+      ytErrorCallbacks.splice(0).forEach(function(f){ f(); });
+    };
+    document.head.appendChild(tag);
+  }
+
+  function makeYouTubeSong(opts){
+    var btn = opts.btn, label = opts.label, name = opts.name;
+    var startSeconds = opts.startSeconds || 0;
+    var player = null, ready = false, playing = false, wantPlay = false;
+    var creating = false, apiRegistered = false, waitTimer = null;
+    /* The first play (and the first play after the song ends) seeks to the
+       trim point; pausing and resuming keeps the guest's place. */
+    var needSeek = startSeconds > 0;
     function setBtn(){
-      disfrutoBtn.classList.toggle('playing', playing);
-      disfrutoBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      disfrutoBtn.setAttribute('aria-label', playing ? 'Pause Disfruto by Carla Morrison' : 'Play Disfruto by Carla Morrison');
-      disfrutoBtn.setAttribute('title', playing ? 'Pause — Disfruto, Carla Morrison' : 'Play — Disfruto, Carla Morrison');
-      disfrutoLabel.textContent = playing ? 'Music on — Disfruto by Carla Morrison' : 'Music off';
-      disfrutoLabel.classList.add('show');
-      setTimeout(function(){ disfrutoLabel.classList.remove('show'); }, 2200);
+      btn.classList.toggle('playing', playing);
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + opts.ariaName);
+      btn.setAttribute('title', (playing ? 'Pause — ' : 'Play — ') + name);
+      label.textContent = playing ? 'Music on — ' + name : 'Music off';
+      label.classList.add('show');
+      setTimeout(function(){ label.classList.remove('show'); }, 2200);
+    }
+    function playNow(){
+      if (needSeek) { player.seekTo(startSeconds, true); needSeek = false; }
+      player.playVideo();
     }
     function createPlayer(){
       if (creating || player) return;
       creating = true;
-      player = new YT.Player('disfruto-player', {
-        videoId: '_ruEj-XK1lA',
-        playerVars: { playsinline: 1 },
+      var playerVars = { playsinline: 1 };
+      if (startSeconds > 0) playerVars.start = startSeconds;
+      player = new YT.Player(opts.playerId, {
+        videoId: opts.videoId,
+        playerVars: playerVars,
         events: {
           onReady: function(){
             ready = true;
             clearTimeout(waitTimer);
-            if (wantPlay) { wantPlay = false; player.playVideo(); }
+            if (wantPlay) { wantPlay = false; playNow(); }
           },
           onStateChange: function(e){
-            if (e.data === YT.PlayerState.PLAYING) { playing = true; clearTimeout(waitTimer); setBtn(); }
-            else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) { playing = false; setBtn(); }
+            if (e.data === YT.PlayerState.PLAYING) {
+              playing = true; needSeek = false; clearTimeout(waitTimer); setBtn();
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              if (e.data === YT.PlayerState.ENDED) needSeek = startSeconds > 0;
+              playing = false; setBtn();
+            }
           },
           onError: function(){
             playing = false; wantPlay = false; clearTimeout(waitTimer); setBtn();
-            showToast('Disfruto by Carla Morrison could not be played.');
+            showToast(name + ' could not be played.');
           }
         }
       });
     }
-    window.onYouTubeIframeAPIReady = function(){ createPlayer(); };
-    if (window.YT && window.YT.Player) { createPlayer(); }
-    else {
-      var tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      tag.onerror = function(){ if (wantPlay) showToast('Disfruto by Carla Morrison needs a connection to YouTube — please try again.'); };
-      document.head.appendChild(tag);
+    function ensurePlayer(){
+      if (player || creating || apiRegistered) return;
+      apiRegistered = true;
+      loadYouTubeApi(
+        function(){ apiRegistered = false; createPlayer(); },
+        function(){
+          apiRegistered = false;
+          if (wantPlay) {
+            wantPlay = false; clearTimeout(waitTimer);
+            showToast(name + ' needs a connection to YouTube — please try again.');
+          }
+        }
+      );
     }
-    return {
+    ensurePlayer();
+    var song = {
       start: function(){
-        if (typeof Music !== 'undefined') Music.stop();
+        opts.stopOther();
         if (!ready || !player) {
           /* Queue the tap: the song starts by itself the moment the player
              is ready, and the guest gets feedback instead of silence. */
           wantPlay = true;
-          showToast('Loading Disfruto by Carla Morrison…');
+          ensurePlayer();
+          showToast('Loading ' + name + '…');
           clearTimeout(waitTimer);
           waitTimer = setTimeout(function(){
-            if (wantPlay && !ready) showToast('Disfruto by Carla Morrison is taking a while to load — check your connection and tap again.');
+            if (wantPlay && !ready) showToast(name + ' is taking a while to load — check your connection and tap again.');
           }, 8000);
           return;
         }
-        player.playVideo();
+        playNow();
       },
       stop: function(){
         if (!playing && !wantPlay) return;
@@ -1900,11 +1912,33 @@
         if (player && ready) player.pauseVideo();
         playing = false; setBtn();
       },
-      toggle: function(){ (playing || wantPlay) ? this.stop() : this.start(); },
+      toggle: function(){ (playing || wantPlay) ? song.stop() : song.start(); },
       isPlaying: function(){ return playing; }
     };
-  })();
-  disfrutoBtn.addEventListener('click', function(){ Disfruto.toggle(); });
+    btn.addEventListener('click', function(){ song.toggle(); });
+    return song;
+  }
+
+  var Music = makeYouTubeSong({
+    btn: document.getElementById('music-btn'),
+    label: document.getElementById('music-label'),
+    playerId: 'aaj-player',
+    videoId: 'AZAmA8kclYE',
+    startSeconds: AAJ_START_SECONDS,
+    name: 'Aaj Sajeya by Goldie Sohel',
+    ariaName: 'Aaj Sajeya by Goldie Sohel',
+    stopOther: function(){ if (typeof Disfruto !== 'undefined') Disfruto.stop(); }
+  });
+  var Disfruto = makeYouTubeSong({
+    btn: document.getElementById('disfruto-btn'),
+    label: document.getElementById('disfruto-label'),
+    playerId: 'disfruto-player',
+    videoId: '_ruEj-XK1lA',
+    startSeconds: DISFRUTO_START_SECONDS,
+    name: 'Disfruto by Carla Morrison',
+    ariaName: 'Disfruto by Carla Morrison',
+    stopOther: function(){ if (typeof Music !== 'undefined') Music.stop(); }
+  });
 
   /* ——— Envelope opening ——— */
   var envelope = document.getElementById('envelope');
@@ -1946,17 +1980,107 @@
     envelope.addEventListener('click', function(){ openEnvelope(true); });
   }
 
-  /* ——— RSVP form — the invite's own native form. On submit the guest sees the thank-you on this page. ——— */
+  /* ——— RSVP form — on submit the answers are emailed to Shivam's Gmail
+     with Susan and Shivam's Hotmail cc'd (FormSubmit) and also saved to the couple's Google
+     Form as a backup record. The thank-you shows only once a delivery
+     succeeds; if both fail, the guest is told honestly to try again. ——— */
   var rsvpForm = document.getElementById('rsvp-form');
   if (rsvpForm) {
+    var rsvpSending = false;
     rsvpForm.addEventListener('submit', function(ev){
       ev.preventDefault();
+      if (rsvpSending) return;
       var nameEl = document.getElementById('r-name');
       var name = nameEl.value.trim();
       if (!name) { showToast('Please add your name so we know who the RSVP is from.'); nameEl.focus(); return; }
-      var out = document.getElementById('rsvp-out');
-      out.classList.add('show');
-      out.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+
+      var contact = document.getElementById('r-contact').value.trim();
+      var attendingEl = rsvpForm.querySelector('input[name="attending"]:checked');
+      var attending = attendingEl ? attendingEl.value : '';
+      var count = document.getElementById('r-count').value;
+      var partyNames = document.getElementById('r-names').value.trim();
+      var events = [];
+      rsvpForm.querySelectorAll('input[name="ev"]:checked').forEach(function(box){
+        var split = box.getAttribute('data-submits');
+        if (split) { split.split('|').forEach(function(part){ events.push(part); }); }
+        else { events.push(box.value); }
+      });
+      var stay = document.getElementById('r-stay').value;
+      var meal = document.getElementById('r-meal').value.trim();
+      var note = document.getElementById('r-note').value.trim();
+
+      var submitBtn = document.getElementById('rsvp-submit');
+      var errorEl = document.getElementById('rsvp-error');
+      rsvpSending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending your RSVP…';
+      errorEl.textContent = '';
+      errorEl.classList.remove('show');
+
+      /* 1) Email to Shivam's Gmail, cc Susan and Shivam's Hotmail, via FormSubmit. */
+      var emailPayload = {
+        'Name': name,
+        'Email or phone': contact || '—',
+        'Attending': attending,
+        'Party size': count,
+        'Names in party': partyNames || '—',
+        'Celebrations': events.length ? events.join('; ') : 'None selected',
+        'Staying at the Marriott': stay,
+        'Meals and dietary needs': meal || '—',
+        'Note / song requests': note || '—',
+        '_cc': 'Ruiz.susan20@hotmail.com,shivam.dixit@hotmail.com',
+        '_subject': 'Wedding RSVP — ' + name,
+        '_template': 'table',
+        '_captcha': 'false'
+      };
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) emailPayload['_replyto'] = contact;
+      var emailDelivery = fetch('https://formsubmit.co/ajax/ab22fab892706281433a4929f76b6ad7', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(emailPayload)
+      }).then(function(res){
+        if (!res.ok) throw new Error('Email delivery failed');
+        return res.json().catch(function(){ return {}; });
+      }).then(function(data){
+        if (data && (data.success === false || data.success === 'false')) throw new Error('Email delivery failed');
+        return true;
+      }).catch(function(){ return false; });
+
+      /* 2) Saved-record backup: the couple's Google Form. */
+      var formData = new URLSearchParams();
+      formData.append('entry.842339226', name);
+      if (contact) {
+        if (contact.indexOf('@') !== -1) formData.append('entry.688129992', contact);
+        else formData.append('entry.1146509364', contact);
+      }
+      formData.append('entry.489585331', attending);
+      formData.append('entry.1118649439', count);
+      formData.append('entry.1165112882', partyNames);
+      events.forEach(function(eventName){ formData.append('entry.559538876', eventName); });
+      formData.append('entry.717625869', stay);
+      formData.append('entry.2065250872', meal);
+      formData.append('entry.320982566', note);
+      var recordDelivery = fetch('https://docs.google.com/forms/d/e/1FAIpQLSd_MMBs1SV7YzxJPJf-Yr5q8fimifuSN-HCpLl-69Gsr-MfjQ/formResponse', {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      }).then(function(){ return true; }).catch(function(){ return false; });
+
+      Promise.all([emailDelivery, recordDelivery]).then(function(results){
+        if (results[0] || results[1]) {
+          submitBtn.textContent = 'RSVP sent';
+          var out = document.getElementById('rsvp-out');
+          out.classList.add('show');
+          out.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        } else {
+          rsvpSending = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit RSVP';
+          errorEl.textContent = 'Sorry, your RSVP could not be sent. Please check your connection and try again, or contact Susan and Shivam directly.';
+          errorEl.classList.add('show');
+          showToast('Your RSVP could not be sent — please try again.');
+        }
+      });
     });
   }
 
