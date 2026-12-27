@@ -860,7 +860,7 @@
       <div class="cd"><b id="cd-m">—</b><span>Minutes</span></div>
       <div class="cd"><b id="cd-s">—</b><span>Seconds</span></div>
     </div>
-    <p style="color:var(--ink-soft);font-size:.9rem;margin:2px 0 0">until the Wedding Ceremony · Saturday, April 24 at 4:00 PM</p>
+    <p style="color:var(--ink-soft);font-size:.9rem;margin:2px 0 0">until the Wedding Ceremony · Saturday, April 24 at 10:00 AM</p>
 
     <div class="hero-actions">
       <button class="btn" type="button" id="cal-weekend">Add the weekend to my calendar</button>
@@ -880,8 +880,8 @@
     <div class="about-card">
       <p class="a-names">Susan &amp; Shivam</p>
       <div class="a-florals" aria-hidden="true">❀ ✦ ❀</div>
-      <p><b>Susan Lizbeth Ruiz Hidalgo</b> and <b>Shivam Dixit</b> are bringing the two traditions at the heart of their families together in one wedding weekend — Susan's Mexican heritage and Shivam's Indian heritage, celebrated side by side with the people they love most.</p>
-      <p>Across two days in Long Beach and Norwalk, their families will gather for the colors of the Haldi, a night of music at the Sangeet, a Catholic ceremony honoring Susan's faith, and a Hindu ceremony under the mandap — two ceremonies, one love, and, in the words of their own invitation, “with the blessings of God and Lord Ganesha and the love of our families.”</p>
+      <p><b>Susan Lizbeth Ruiz Hidalgo</b> and <b>Shivam Dixit</b> are bringing two traditions at the heart of their families together in one wedding weekend — Susan's Mexican heritage and Shivam's Indian heritage, celebrated side by side with the people they love most.</p>
+      <p>Across two days in Long Beach and Norwalk, their families will gather for the colors of Haldi, a night of music at the Sangeet, a Catholic ceremony honoring Susan's faith, and a Hindu ceremony under the mandap — two ceremonies, one love, and, in the words of their own invitation, “with the blessings of God and Lord Ganesha and the love of our families.”</p>
       <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--rose)">Two hearts. Two traditions. One beautiful beginning.</p>
     </div>
   </section>
@@ -1697,8 +1697,8 @@
 
 <script>
 (function(){
-  // Countdown to Hindu Wedding Ceremony: Sat Apr 24, 2027 4:00 PM PDT = 23:00 UTC
-  var target = Date.UTC(2027, 3, 24, 23, 0, 0);
+  // Countdown to Wedding Ceremony: Sat Apr 24, 2027 10:00 AM PDT = 17:00 UTC
+  var target = Date.UTC(2027, 3, 24, 17, 0, 0);
   var dEl=document.getElementById('cd-d'), hEl=document.getElementById('cd-h'),
       mEl=document.getElementById('cd-m'), sEl=document.getElementById('cd-s');
   function tick(){
@@ -2155,9 +2155,11 @@
     ri.style.height = ''; hi.style.height = '';
     /* scrollHeight as well as offsetHeight: a back that is being clipped by a
        too-short inner still reports its full content height in scrollHeight. */
-    var target = Math.max(rf.offsetHeight, rf.scrollHeight, hf.offsetHeight, hf.scrollHeight);
+    var rTarget = Math.max(rf.offsetHeight, rf.scrollHeight);
+    var hTarget = Math.max(hf.offsetHeight, hf.scrollHeight);
     allFaces.forEach(function(f, i){ if (f) f.style.minHeight = savedMin[i]; });
-    if (target > 0) { ri.style.height = target + 'px'; hi.style.height = target + 'px'; }
+    if (rTarget > 0) ri.style.height = rTarget + 'px';
+    if (hTarget > 0) hi.style.height = hTarget + 'px';
   }
 
   /* ——— Reception flip card — tap the card (or its flip button) to turn it over; the box resizes to the face showing ——— */
@@ -2455,7 +2457,7 @@
       if (heroNames) heroNames.innerHTML = dhula ? 'Shivam <span class="amp">&amp;</span> Susan' : orig.hero;
       if (aboutNames) aboutNames.textContent = dhula ? 'Shivam & Susan' : orig.aboutNames;
       if (aboutFirst) aboutFirst.innerHTML = dhula
-        ? '<b>Shivam Dixit</b> and <b>Susan Lizbeth Ruiz Hidalgo</b> are bringing the two traditions at the heart of their families together in one wedding weekend — Shivam\'s Indian heritage and Susan\'s Mexican heritage, celebrated side by side with the people they love most.'
+        ? '<b>Shivam Dixit</b> and <b>Susan Lizbeth Ruiz Hidalgo</b> are bringing two traditions at the heart of their families together in one wedding weekend — Shivam\'s Indian heritage and Susan\'s Mexican heritage, celebrated side by side with the people they love most.'
         : orig.aboutFirst;
       if (prayerHead) prayerHead.textContent = dhula ? 'Shivam & Susan’s Prayer' : orig.prayerHead;
       if (prayerBody) prayerBody.textContent = dhula
